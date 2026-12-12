@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: estudyzone-api
+    env: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # Set this manually in Render dashboard
+      - key: JWT_SECRET
+        sync: false          # Set this manually in Render dashboard
+      - key: CLIENT_URL
+        value: https://your-estudyzone.vercel.app  # Replace with your Vercel URL
