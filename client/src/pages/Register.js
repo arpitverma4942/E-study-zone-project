@@ -54,7 +54,8 @@ export default function Register() {
       toast.success('Account created! Welcome 🎉');
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || err.message || 'Registration failed');
+      const msg = err.response?.data?.message || err.response?.data?.error || err.message || 'Registration failed';
+      setError(msg);
     } finally {
       setLoading(false);
     }

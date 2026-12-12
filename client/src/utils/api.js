@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || '',
+  baseURL: (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL !== '')
+    ? process.env.REACT_APP_API_URL
+    : 'https://estudyzone-api.onrender.com',
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -12,11 +14,12 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle 401 globally
+// Handle 401 globally (except for login/register endpoints)
 API.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401) {
+    const isAuthRoute = err.config?.url?.includes('/api/auth/login') || err.config?.url?.includes('/api/auth/register');
+    if (err.response?.status === 401 && !isAuthRoute) {
       localStorage.removeItem('esz_token');
       localStorage.removeItem('esz_user');
       window.location.href = '/login';
