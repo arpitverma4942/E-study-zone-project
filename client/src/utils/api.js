@@ -1,9 +1,18 @@
 import axios from 'axios';
 
+const getBaseURL = () => {
+  const envUrl = process.env.REACT_APP_API_URL;
+  if (envUrl && envUrl.startsWith('https://') && !envUrl.includes('localhost')) {
+    return envUrl;
+  }
+  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    return envUrl || 'http://localhost:5000';
+  }
+  return 'https://estudyzone-api.onrender.com';
+};
+
 const API = axios.create({
-  baseURL: (process.env.REACT_APP_API_URL && process.env.REACT_APP_API_URL !== '')
-    ? process.env.REACT_APP_API_URL
-    : 'https://estudyzone-api.onrender.com',
+  baseURL: getBaseURL(),
   headers: { 'Content-Type': 'application/json' },
 });
 
