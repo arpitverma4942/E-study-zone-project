@@ -9,11 +9,9 @@ const app = express();
 // ── Connect to MongoDB ──────────────────────────────────────
 connectDB();
 
-// ── CORS (Allow all origins for public API) ─────────────────
-app.use(cors({
-  origin: true,
-  credentials: true,
-}));
+// ── CORS (Allow all origins & preflight OPTIONS) ────────────
+app.use(cors());
+app.options('*', cors());
 
 // ── Body Parsers ─────────────────────────────────────────────
 app.use(express.json({ limit: '10mb' }));
