@@ -11,6 +11,7 @@ export default function FindTrainers() {
   const [search, setSearch] = useState('');
   const [sending, setSending] = useState({});
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     API.get('/api/users/trainers').then(r => {
       setTrainers(r.data);

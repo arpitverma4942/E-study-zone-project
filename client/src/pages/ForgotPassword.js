@@ -7,7 +7,6 @@ export default function ForgotPassword() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
-  const [hintQuestion, setHintQuestion] = useState('');
   const [form, setForm] = useState({ hintAnswer: '', newPassword: '', confirm: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

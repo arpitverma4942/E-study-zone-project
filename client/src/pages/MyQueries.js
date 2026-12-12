@@ -19,6 +19,7 @@ export default function MyQueries() {
   useEffect(() => {
     fetchData();
     if (isLearner) fetchConnected();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchData = () => {

@@ -8,6 +8,7 @@ export function Library() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     API.get('/api/materials').then(r => setMaterials(r.data)).finally(() => setLoading(false));
   }, []);
@@ -143,6 +144,7 @@ export function MyMaterials() {
   const [materials, setMaterials] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     API.get('/api/materials/my').then(r => setMaterials(r.data)).finally(() => setLoading(false));
   }, []);
@@ -191,6 +193,7 @@ export function TrainerRequests() {
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState({});
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     API.get('/api/users/pending-requests').then(r => setRequests(r.data)).finally(() => setLoading(false));
   }, []);
