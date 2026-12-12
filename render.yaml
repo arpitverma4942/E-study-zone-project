@@ -11,7 +11,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: MONGO_URI
-        value: mongodb+srv://arpitverma4942_db_user:PmwOEoIyiS8jTCIY@cluster0.xzhriit.mongodb.net/E-study-zone?retryWrites=true&w=majority
+        value: mongodb+srv://arpitverma4942_db_user:PmwOEoIyiS8jTCIY@cluster0.xzhriit.mongodb.net/e-study-zone?retryWrites=true&w=majority
       - key: JWT_SECRET
         value: Eu3VymmYYzKJVo74rjJHZHnBfvhc3vuSZF8RxG1oIba
       - key: CLIENT_URL
