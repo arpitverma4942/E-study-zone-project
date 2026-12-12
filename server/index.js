@@ -9,23 +9,9 @@ const app = express();
 // ── Connect to MongoDB ──────────────────────────────────────
 connectDB();
 
-// ── CORS ────────────────────────────────────────────────────
-const allowedOrigins = [
-  process.env.CLIENT_URL || 'http://localhost:3000',
-  'https://estudyzone.vercel.app',
-];
+// ── CORS (Allow all origins for public API) ─────────────────
 app.use(cors({
-  origin: (origin, callback) => {
-    if (
-      !origin ||
-      allowedOrigins.includes(origin) ||
-      /\.vercel\.app$/.test(origin)
-    ) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: true,
   credentials: true,
 }));
 
