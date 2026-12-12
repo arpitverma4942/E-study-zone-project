@@ -2,7 +2,11 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGO_URI, {
+    let uri = process.env.MONGO_URI || '';
+    // Fix case-sensitivity issue on MongoDB Atlas: force lowercase db name
+    uri = uri.replace(/\/E-study-zone/i, '/e-study-zone');
+
+    const conn = await mongoose.connect(uri, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
