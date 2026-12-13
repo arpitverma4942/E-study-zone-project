@@ -9,9 +9,17 @@ const app = express();
 // ── Connect to MongoDB ──────────────────────────────────────
 connectDB();
 
-// ── CORS (Allow all origins & preflight OPTIONS) ────────────
+// ── CORS (Universal headers & instant OPTIONS response) ──────
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+  next();
+});
 app.use(cors());
-app.options('*', cors());
 
 // ── Body Parsers ─────────────────────────────────────────────
 app.use(express.json({ limit: '10mb' }));
@@ -39,6 +47,7 @@ if (process.env.NODE_ENV === 'production') {
 // ── Error Handler ────────────────────────────────────────────
 app.use((err, req, res, next) => {
   console.error(err.stack);
+  res.header('Access-Control-Allow-Origin', '*');
   res.status(500).json({ message: 'Internal server error', error: err.message });
 });
 
